@@ -26,7 +26,19 @@ body {
   max-width: 320px;
   z-index: 2;
 }
-.santa { font-size: 42px; margin-bottom: 10px; }
+.santa { 
+  font-size: 42px; 
+  margin-bottom: 10px; 
+  display: inline-block;
+  animation: wiggleHat 0.8s infinite alternate;
+}
+@keyframes wiggleHat {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+  100% { transform: rotate(5deg); }
+}
 h1 { font-size: 26px; margin-bottom: 15px; }
 button {
   background: #ffffff;
@@ -66,6 +78,7 @@ button:hover { transform: scale(1.05); }
 </audio>
 
 <script>
+// Create falling snow
 for (let i=0;i<50;i++){
   let snow=document.createElement("div");
   snow.className="snowflake";
@@ -75,6 +88,8 @@ for (let i=0;i<50;i++){
   snow.style.fontSize=(Math.random()*12+10)+"px";
   document.body.appendChild(snow);
 }
+
+// Show message and play music
 function show(){
   const music=document.getElementById("music");
   music.volume=0.6;
@@ -89,9 +104,10 @@ function show(){
   <button onclick="show()">Touch Me</button>
   <div id="msg">
     🎅 Merry Christmas, Mabyyyy and to your fam!! <br>
-       More and More Christmas together with you
-       Wishing you joy and happines, I Love You!! 🎁✨
+    More and More Christmas together with you<br>
+    Wishing you joy and happiness, I Love You!! 🎁✨
   </div>
 </div>
 </body>
 </html>
+
